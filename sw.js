@@ -1,0 +1,4 @@
+const C="growth-v12",F=["./","index.html","style.css","polish.css","merge.js","config.js","app.js","books.js","extra.js","labels.js","more.js","plus.js","v10.js","stats.js","shell.js","habits.js","syllabus.js","money.js","report.js","coach.js","home.js","polish.js","manifest.json","icon.svg","icon-192.png","icon-512.png","icon-512-maskable.png"];
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>c.add(u).catch(()=>{})))))});
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));
+self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||!r.url.startsWith(location.origin))return;e.respondWith(fetch(r).then(res=>{if(res.ok){const x=res.clone();caches.open(C).then(c=>c.put(r,x))}return res}).catch(()=>caches.match(r)))});
